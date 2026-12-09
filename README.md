@@ -79,6 +79,7 @@ The aggregate size of models (acoustic and language), in MB. We omit this metric
 - [Picovoice Leopard](https://picovoice.ai/products/voice/speech-to-text/)
 - [Vosk](https://alphacephei.com/vosk/)
 - [Whisper.cpp](https://github.com/ggerganov/whisper.cpp)
+- [Yoob-ASR-Pro](https://app.yoob.com/public/docs/speech-to-text)
 
 ## Usage
 
@@ -169,6 +170,22 @@ python3 benchmark.py \
 --engine IBM_WATSON_SPEECH_TO_TEXT \
 --watson-speech-to-text-api-key ${WATSON_SPEECH_TO_TEXT_API_KEY} \
 --watson-speech-to-text-url ${WATSON_SPEECH_TO_TEXT_URL}
+```
+
+#### Yoob-ASR-Pro Instructions
+
+Replace `${DATASET}` with one of the supported datasets, `${DATASET_FOLDER}` with the path to the dataset,
+`${LANGUAGE}` with the target language and `${YOOB_API_KEY}` with an API key from [yoob.com](https://yoob.com).
+The key can also be set through the `YOOB_API_KEY` environment variable. This engine calls the hosted
+transcription API (`POST https://tts-api.yoob.com/v1/audio/transcriptions`, `model=yoob-asr-pro-v1`).
+
+```console
+python3 benchmark.py \
+--dataset ${DATASET} \
+--dataset-folder ${DATASET_FOLDER} \
+--language ${LANGUAGE} \
+--engine YOOB_ASR_PRO \
+--yoob-api-key ${YOOB_API_KEY}
 ```
 
 #### OpenAI Whisper Instructions

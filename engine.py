@@ -99,6 +99,7 @@ class Engines(Enum):
     GOOGLE_SPEECH_TO_TEXT_ENHANCED = "GOOGLE_SPEECH_TO_TEXT_ENHANCED"
     GOOGLE_SPEECH_TO_TEXT_ENHANCED_STREAMING = "GOOGLE_SPEECH_TO_TEXT_ENHANCED_STREAMING"
     IBM_WATSON_SPEECH_TO_TEXT = "IBM_WATSON_SPEECH_TO_TEXT"
+    YOOB_ASR_PRO = "YOOB_ASR_PRO"
     WHISPER_TINY = "WHISPER_TINY"
     WHISPER_BASE = "WHISPER_BASE"
     WHISPER_SMALL = "WHISPER_SMALL"
@@ -242,6 +243,8 @@ class Engine(object):
             return PicovoiceLeopardEngine(**kwargs)
         elif x is Engines.IBM_WATSON_SPEECH_TO_TEXT:
             return IBMWatsonSpeechToTextEngine(language=language, **kwargs)
+        elif x is Engines.YOOB_ASR_PRO:
+            return YoobASRProEngine(language=language, **kwargs)
         else:
             raise ValueError(f"Cannot create {cls.__name__} of type `{x}`")
 
@@ -1119,6 +1122,84 @@ class IBMWatsonSpeechToTextEngine(Engine):
 
     def __str__(self) -> str:
         return "IBM Watson Speech-to-Text"
+
+
+class YoobASRProEngine(Engine):
+    DEFAULT_API_URL = "https://tts-api.yoob.com/v1/audio/transcriptions"
+    DEFAULT_MODEL = "yoob-asr-pro-v1"
+    LANGUAGE_TO_YOOB_CODE = {
+        Languages.EN: "en",
+        Languages.DE: "de",
+        Languages.ES: "es",
+        Languages.FR: "fr",
+        Languages.IT: "it",
+        Languages.JA: "ja",
+        Languages.KO: "ko",
+        Languages.PT_PT: "pt",
+        Languages.PT_BR: "pt",
+        Languages.ZH: "zh",
+    }
+    RETRY_STATUS_CODES = (408, 429, 500, 502, 503, 504)
+
+    def __init__(
+        self,
+        yoob_api_key: str,
+        language: Languages,
+        yoob_api_url: str = DEFAULT_API_URL,
+        model: str = DEFAULT_MODEL,
+        timeout_sec: float = 600.0,
+        max_retries: int = 5,
+    ):
+        if language not in self.LANGUAGE_TO_YOOB_CODE:
+            raise ValueError(f"YOOB_ASR_PRO engine does not support `{language.value}`")
+        if not yoob_api_key:
+            raise ValueError("`yoob_api_key` is required for YOOB_ASR_PRO")
+
+        self._api_key = yoob_api_key
+        self._api_url = yoob_api_url
+        self._model = model
+        self._language_code = self.LANGUAGE_TO_YOOB_CODE[language]
+        self._timeout_sec = timeout_sec
+        self._max_retries = max_retries
+        self._session = requests.Session()
+
+    def transcribe(self, path: str) -> str:
+        cache_path = path.replace(".flac", ".yoob") if path.endswith(".flac") else f"{path}.yoob"
+        if os.path.exists(cache_path):
+            with open(cache_path, "r") as f:
+                return f.read()
+
+        for attempt in range(self._max_retries + 1):
+            with open(path, "rb") as f:
+                response = self._session.post(
+                    self._api_url,
+                    headers={"Authorization": f"Bearer {self._api_key}"},
+                    files={"file": (os.path.basename(path), f)},
+                    data={"model": self._model, "language": self._language_code, "response_format": "json"},
+                    timeout=self._timeout_sec,
+                )
+            if response.status_code not in self.RETRY_STATUS_CODES or attempt == self._max_retries:
+                break
+            time.sleep(min(2**attempt, 30))
+        response.raise_for_status()
+
+        res = str(response.json().get("text", "")).strip()
+        with open(cache_path, "w") as f:
+            f.write(res)
+
+        return res
+
+    def audio_sec(self) -> float:
+        return -1.0
+
+    def process_sec(self) -> float:
+        return -1.0
+
+    def delete(self) -> None:
+        self._session.close()
+
+    def __str__(self) -> str:
+        return "Yoob-ASR-Pro"
 
 
 class WhisperEngine(Engine):

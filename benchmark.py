@@ -117,6 +117,8 @@ def main():
     parser.add_argument("--picovoice-library-path", default=None)
     parser.add_argument("--watson-speech-to-text-api-key")
     parser.add_argument("--watson-speech-to-text-url")
+    parser.add_argument("--yoob-api-key", default=os.environ.get("YOOB_API_KEY"))
+    parser.add_argument("--yoob-api-url", default="https://tts-api.yoob.com/v1/audio/transcriptions")
     parser.add_argument("--num-examples", type=int, default=None)
     parser.add_argument("--num-workers", type=int, default=os.cpu_count())
     args = parser.parse_args()
@@ -172,6 +174,11 @@ def main():
             raise ValueError("`watson-speech-to-text-api-key` and `watson-speech-to-text-url` are required")
         engine_params["watson_speech_to_text_api_key"] = args.watson_speech_to_text_api_key
         engine_params["watson_speech_to_text_url"] = args.watson_speech_to_text_url
+    elif engine_name is Engines.YOOB_ASR_PRO:
+        if args.yoob_api_key is None:
+            raise ValueError("`yoob-api-key` or the `YOOB_API_KEY` environment variable is required")
+        engine_params["yoob_api_key"] = args.yoob_api_key
+        engine_params["yoob_api_url"] = args.yoob_api_url
     if engine_name in StreamingEngines:
         if engine_name is not Engines.PICOVOICE_CHEETAH:
             engine_params["chunk_size_ms"] = args.streaming_chunk_size_ms
