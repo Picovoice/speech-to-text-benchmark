@@ -30,7 +30,6 @@ import sherpa_onnx
 import soundfile
 import torch
 import torchaudio
-import wenet
 import whisper
 from amazon_transcribe.client import TranscribeStreamingClient
 from amazon_transcribe.handlers import TranscriptResultStreamHandler
@@ -47,7 +46,6 @@ from moonshine_voice import ModelArch
 from moonshine_voice import Transcriber as MoonshineTranscriber
 from moonshine_voice import TranscriptEventListener
 from moonshine_voice import get_model_for_language as moonshine_get_model
-from paddlespeech.cli.asr import ASRExecutor
 from pywhispercpp.model import Model as WhisperCppModel
 from vosk import KaldiRecognizer
 from vosk import Model as VoskModel
