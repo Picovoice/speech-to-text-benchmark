@@ -120,133 +120,111 @@ WER_EN = {
         Datasets.COMMON_VOICE: 6.4,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 2.3,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 4.6,
-        Datasets.TED_LIUM: 4.0,
     },
     Engines.AMAZON_TRANSCRIBE_STREAMING: {
         Datasets.COMMON_VOICE: 8.2,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 2.5,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 5.1,
-        Datasets.TED_LIUM: 5.2,
     },
     Engines.AZURE_SPEECH_TO_TEXT: {
         Datasets.COMMON_VOICE: 8.4,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 2.9,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 6.0,
-        Datasets.TED_LIUM: 4.6,
     },
     Engines.AZURE_SPEECH_TO_TEXT_REAL_TIME: {
         Datasets.COMMON_VOICE: 9.0,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 3.4,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 6.7,
-        Datasets.TED_LIUM: 4.5,
     },
     Engines.GOOGLE_SPEECH_TO_TEXT: {
         Datasets.COMMON_VOICE: 14.3,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 5.3,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 10.5,
-        Datasets.TED_LIUM: 5.5,
     },
     Engines.GOOGLE_SPEECH_TO_TEXT_STREAMING: {
         Datasets.COMMON_VOICE: 14.4,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 5.3,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 10.6,
-        Datasets.TED_LIUM: 5.5,
     },
     Engines.NEMOTRON_3_5_ASR_STREAMING: {
         Datasets.COMMON_VOICE: 15.0,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 3.4,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 7.8,
-        Datasets.TED_LIUM: 4.9,
     },
     Engines.IBM_WATSON_SPEECH_TO_TEXT: {
         Datasets.COMMON_VOICE: 39.38,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 10.87,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 26.16,
-        Datasets.TED_LIUM: 11.71,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.COMMON_VOICE: 14.4,
-        Datasets.LIBRI_SPEECH_TEST_CLEAN: 3.3,
-        Datasets.LIBRI_SPEECH_TEST_OTHER: 7.9,
-        Datasets.TED_LIUM: 5.1,
+        Datasets.COMMON_VOICE: 14.6,
+        Datasets.LIBRI_SPEECH_TEST_CLEAN: 3.2,
+        Datasets.LIBRI_SPEECH_TEST_OTHER: 7.7,
     },
     Engines.PICOVOICE_LEOPARD: {
-        Datasets.COMMON_VOICE: 16.1,
-        Datasets.LIBRI_SPEECH_TEST_CLEAN: 5.1,
-        Datasets.LIBRI_SPEECH_TEST_OTHER: 11.1,
-        Datasets.TED_LIUM: 6.4,
+        Datasets.COMMON_VOICE: 20.4,
+        Datasets.LIBRI_SPEECH_TEST_CLEAN: 6.1,
+        Datasets.LIBRI_SPEECH_TEST_OTHER: 13.5,
     },
     Engines.WHISPER_TINY: {
         Datasets.COMMON_VOICE: 24.42,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 5.88,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 13.76,
-        Datasets.TED_LIUM: 6.55,
     },
     Engines.WHISPER_BASE: {
         Datasets.COMMON_VOICE: 17.93,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 4.26,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 10.36,
-        Datasets.TED_LIUM: 5.44,
     },
     Engines.WHISPER_SMALL: {
         Datasets.COMMON_VOICE: 12.70,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 3.31,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 7.20,
-        Datasets.TED_LIUM: 4.75,
     },
     Engines.WHISPER_MEDIUM: {
         Datasets.COMMON_VOICE: 10.16,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 3.27,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 6.21,
-        Datasets.TED_LIUM: 4.58,
     },
     Engines.WHISPER_LARGE: {
         Datasets.COMMON_VOICE: 8.98,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 3.67,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 5.36,
-        Datasets.TED_LIUM: 4.60,
     },
     Engines.WHISPER_CPP_STREAMING_TINY: {
         Datasets.COMMON_VOICE: 37.5,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 12.7,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 23.3,
-        Datasets.TED_LIUM: 16.0,
     },
     Engines.WHISPER_CPP_STREAMING_BASE: {
         Datasets.COMMON_VOICE: 33.2,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 11.9,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 19.9,
-        Datasets.TED_LIUM: 14.2,
     },
     Engines.MOONSHINE_STREAMING_TINY: {
         Datasets.COMMON_VOICE: 42.4,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 11.8,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 28.7,
-        Datasets.TED_LIUM: 12.5,
     },
     Engines.MOONSHINE_STREAMING_SMALL: {
         Datasets.COMMON_VOICE: 24.8,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 7.0,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 15.0,
-        Datasets.TED_LIUM: 6.9,
     },
     Engines.MOONSHINE_STREAMING_MEDIUM: {
         Datasets.COMMON_VOICE: 18.7,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 5.9,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 11.4,
-        Datasets.TED_LIUM: 6.5,
     },
     Engines.VOSK_STREAMING_SMALL: {
         Datasets.COMMON_VOICE: 32.1,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 9.9,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 21.0,
-        Datasets.TED_LIUM: 10.7,
     },
     Engines.VOSK_STREAMING_LARGE: {
         Datasets.COMMON_VOICE: 21.4,
         Datasets.LIBRI_SPEECH_TEST_CLEAN: 5.4,
         Datasets.LIBRI_SPEECH_TEST_OTHER: 12.7,
-        Datasets.TED_LIUM: 6.6,
     },
 }
 
@@ -287,14 +265,14 @@ WER_FR = {
         Datasets.VOX_POPULI: 11.4,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.COMMON_VOICE: 10.6,
-        Datasets.MLS: 7.5,
+        Datasets.COMMON_VOICE: 10.0,
+        Datasets.MLS: 6.9,
         Datasets.VOX_POPULI: 11.1,
     },
     Engines.PICOVOICE_LEOPARD: {
-        Datasets.COMMON_VOICE: 15.9,
-        Datasets.MLS: 19.2,
-        Datasets.VOX_POPULI: 17.5,
+        Datasets.COMMON_VOICE: 17.7,
+        Datasets.MLS: 17.3,
+        Datasets.VOX_POPULI: 15.7,
     },
     Engines.WHISPER_TINY: {
         Datasets.COMMON_VOICE: 49.8,
@@ -360,14 +338,14 @@ WER_ES = {
         Datasets.VOX_POPULI: 8.5,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.COMMON_VOICE: 7.5,
-        Datasets.MLS: 5.5,
-        Datasets.VOX_POPULI: 9.8,
+        Datasets.COMMON_VOICE: 6.5,
+        Datasets.MLS: 5.0,
+        Datasets.VOX_POPULI: 10.0,
     },
     Engines.PICOVOICE_LEOPARD: {
-        Datasets.COMMON_VOICE: 7.6,
-        Datasets.MLS: 14.9,
-        Datasets.VOX_POPULI: 14.1,
+        Datasets.COMMON_VOICE: 9.9,
+        Datasets.MLS: 12.3,
+        Datasets.VOX_POPULI: 12.1,
     },
     Engines.WHISPER_TINY: {
         Datasets.COMMON_VOICE: 33.3,
@@ -433,14 +411,14 @@ WER_DE = {
         Datasets.VOX_POPULI: 14.3,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.COMMON_VOICE: 7.3,
-        Datasets.MLS: 7.6,
-        Datasets.VOX_POPULI: 13.3,
+        Datasets.COMMON_VOICE: 7.5,
+        Datasets.MLS: 9.0,
+        Datasets.VOX_POPULI: 13.9,
     },
     Engines.PICOVOICE_LEOPARD: {
-        Datasets.COMMON_VOICE: 8.2,
-        Datasets.MLS: 11.6,
-        Datasets.VOX_POPULI: 23.6,
+        Datasets.COMMON_VOICE: 11.0,
+        Datasets.MLS: 12.7,
+        Datasets.VOX_POPULI: 18.3,
     },
     Engines.WHISPER_TINY: {
         Datasets.COMMON_VOICE: 39.5,
@@ -506,14 +484,14 @@ WER_IT = {
         Datasets.VOX_POPULI: 23.5,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.COMMON_VOICE: 7.7,
-        Datasets.MLS: 13.2,
+        Datasets.COMMON_VOICE: 7.5,
+        Datasets.MLS: 12.7,
         Datasets.VOX_POPULI: 17.7,
     },
     Engines.PICOVOICE_LEOPARD: {
-        Datasets.COMMON_VOICE: 13.0,
-        Datasets.MLS: 27.7,
-        Datasets.VOX_POPULI: 22.2,
+        Datasets.COMMON_VOICE: 11.7,
+        Datasets.MLS: 25.7,
+        Datasets.VOX_POPULI: 21.7,
     },
     Engines.WHISPER_TINY: {
         Datasets.COMMON_VOICE: 48.1,
@@ -573,11 +551,11 @@ WER_PT = {
     },
     Engines.PICOVOICE_CHEETAH: {
         Datasets.COMMON_VOICE: 8.1,
-        Datasets.MLS: 10.3,
+        Datasets.MLS: 10.0,
     },
     Engines.PICOVOICE_LEOPARD: {
-        Datasets.COMMON_VOICE: 17.1,
-        Datasets.MLS: 20.0,
+        Datasets.COMMON_VOICE: 14.3,
+        Datasets.MLS: 19.6,
     },
     Engines.WHISPER_TINY: {
         Datasets.COMMON_VOICE: 47.7,
@@ -605,58 +583,47 @@ CER_KO = {
     Engines.AMAZON_TRANSCRIBE_STREAMING: {
         Datasets.COMMON_VOICE: 14.8,
         Datasets.ZEROTH_KOREAN: 13.3,
-        Datasets.PANSORI: 12.1,
     },
     Engines.AZURE_SPEECH_TO_TEXT_REAL_TIME: {
         Datasets.COMMON_VOICE: 8.1,
         Datasets.ZEROTH_KOREAN: 8.6,
-        Datasets.PANSORI: 5.1,
     },
     Engines.GOOGLE_SPEECH_TO_TEXT_STREAMING: {
         Datasets.COMMON_VOICE: 32.0,
         Datasets.ZEROTH_KOREAN: 33.7,
-        Datasets.PANSORI: 13.5,
     },
     Engines.VOSK_STREAMING_SMALL: {
         Datasets.COMMON_VOICE: 39.0,
         Datasets.ZEROTH_KOREAN: 12.7,
-        Datasets.PANSORI: 40.7,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.COMMON_VOICE: 7.0,
-        Datasets.ZEROTH_KOREAN: 3.7,
-        Datasets.PANSORI: 6.5,
+        Datasets.COMMON_VOICE: 6.5,
+        Datasets.ZEROTH_KOREAN: 3.6,
     },
 }
 
 CER_JA = {
     Engines.AMAZON_TRANSCRIBE_STREAMING: {
-        Datasets.JSUT_BASIC: 10.0,
         Datasets.FLEURS: 10.7,
         Datasets.COMMON_VOICE: 23.2,
     },
     Engines.AZURE_SPEECH_TO_TEXT_REAL_TIME: {
-        Datasets.JSUT_BASIC: 7.6,
         Datasets.FLEURS: 6.2,
         Datasets.COMMON_VOICE: 16.6,
     },
     Engines.GOOGLE_SPEECH_TO_TEXT_STREAMING: {
-        Datasets.JSUT_BASIC: 9.3,
         Datasets.FLEURS: 8.6,
         Datasets.COMMON_VOICE: 20.1,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.JSUT_BASIC: 8.6,
         Datasets.FLEURS: 7.8,
-        Datasets.COMMON_VOICE: 14.1,
+        Datasets.COMMON_VOICE: 14.0,
     },
     Engines.VOSK_STREAMING_LARGE: {
-        Datasets.JSUT_BASIC: 7.1,
         Datasets.FLEURS: 17.5,
         Datasets.COMMON_VOICE: 23.6,
     },
     Engines.VOSK_STREAMING_SMALL: {
-        Datasets.JSUT_BASIC: 11.0,
         Datasets.FLEURS: 21.4,
         Datasets.COMMON_VOICE: 31.1,
     },
@@ -682,10 +649,10 @@ CER_ZH = {
         Datasets.COMMON_VOICE: 17.1,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.AISHELL2_IOS: 5.5,
-        Datasets.SPEECHIO: 7.0,
-        Datasets.FLEURS: 6.0,
-        Datasets.COMMON_VOICE: 10.1,
+        Datasets.AISHELL2_IOS: 15.6,
+        Datasets.SPEECHIO: 20.6,
+        Datasets.FLEURS: 16.3,
+        Datasets.COMMON_VOICE: 17.5,
     },
     Engines.PARAFORMER_STREAMING: {
         Datasets.AISHELL2_IOS: 6.2,
@@ -744,9 +711,9 @@ PER_EN = {
         Datasets.COMMON_VOICE: 20.5,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.VOX_POPULI: 17.9,
-        Datasets.FLEURS: 14.8,
-        Datasets.COMMON_VOICE: 4.8,
+        Datasets.VOX_POPULI: 18.1,
+        Datasets.FLEURS: 17.1,
+        Datasets.COMMON_VOICE: 4.5,
     },
     Engines.WHISPER_TINY: {
         Datasets.VOX_POPULI: 24.7,
@@ -862,9 +829,9 @@ PER_FR = {
         Datasets.COMMON_VOICE: 15.0,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.VOX_POPULI: 30.4,
-        Datasets.FLEURS: 17.2,
-        Datasets.COMMON_VOICE: 5.2,
+        Datasets.VOX_POPULI: 34.1,
+        Datasets.FLEURS: 19.0,
+        Datasets.COMMON_VOICE: 5.1,
     },
 }
 
@@ -930,8 +897,8 @@ PER_ES = {
         Datasets.COMMON_VOICE: 18.9,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.VOX_POPULI: 35.5,
-        Datasets.FLEURS: 18.5,
+        Datasets.VOX_POPULI: 33.5,
+        Datasets.FLEURS: 15.7,
         Datasets.COMMON_VOICE: 3.1,
     },
 }
@@ -998,9 +965,9 @@ PER_DE = {
         Datasets.COMMON_VOICE: 9.3,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.VOX_POPULI: 25.1,
-        Datasets.FLEURS: 24.9,
-        Datasets.COMMON_VOICE: 2.1,
+        Datasets.VOX_POPULI: 25.4,
+        Datasets.FLEURS: 92.0,
+        Datasets.COMMON_VOICE: 2.2,
     },
 }
 
@@ -1066,9 +1033,9 @@ PER_IT = {
         Datasets.COMMON_VOICE: 27.4,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.VOX_POPULI: 47.4,
-        Datasets.FLEURS: 25.0,
-        Datasets.COMMON_VOICE: 2.6,
+        Datasets.VOX_POPULI: 47.0,
+        Datasets.FLEURS: 23.6,
+        Datasets.COMMON_VOICE: 2.9,
     },
 }
 
@@ -1122,8 +1089,8 @@ PER_PT = {
         Datasets.COMMON_VOICE: 22.2,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.FLEURS: 24.4,
-        Datasets.COMMON_VOICE: 7.7,
+        Datasets.FLEURS: 24.0,
+        Datasets.COMMON_VOICE: 8.1,
     },
 }
 
@@ -1141,7 +1108,7 @@ PER_KO = {
         Datasets.FLEURS: 9.3,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.COMMON_VOICE: 12.5,
+        Datasets.COMMON_VOICE: 15.3,
         Datasets.FLEURS: 2.9,
     },
 }
@@ -1161,7 +1128,7 @@ PER_JA = {
     },
     Engines.PICOVOICE_CHEETAH: {
         Datasets.FLEURS: 2.6,
-        Datasets.COMMON_VOICE: 26.3,
+        Datasets.COMMON_VOICE: 25.0,
     },
 }
 
@@ -1179,8 +1146,8 @@ PER_ZH = {
         Datasets.COMMON_VOICE: 1.7,
     },
     Engines.PICOVOICE_CHEETAH: {
-        Datasets.FLEURS: 30.3,
-        Datasets.COMMON_VOICE: 5.2,
+        Datasets.FLEURS: 24.8,
+        Datasets.COMMON_VOICE: 5.4,
     },
 }
 

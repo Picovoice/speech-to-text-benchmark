@@ -15,14 +15,11 @@ This repo is a minimalist and extensible framework for benchmarking different sp
 ## Data
 
 - [LibriSpeech](http://www.openslr.org/12/)
-- [TED-LIUM](https://www.openslr.org/7/)
 - [Common Voice](https://commonvoice.mozilla.org/en)
 - [Multilingual LibriSpeech](https://openslr.org/94)
 - [VoxPopuli](https://github.com/facebookresearch/voxpopuli)
 - [Fleurs](https://huggingface.co/datasets/google/fleurs) ([Download instructions](script/README.md#dataset-download))
-- [JSUT_BASIC](https://huggingface.co/datasets/japanese-asr/ja_asr.jsut_basic5000) ([Download instructions](script/README.md#dataset-download))
 - [Zeroth Korean](https://www.openslr.org/40/)
-- [Pansori-TEDxKR](https://www.openslr.org/58/)
 - [AISHELL-2 iOS](http://www.aishelltech.com/aishell_2)
 - [SpeechIO](https://github.com/SpeechColab/Leaderboard)
 
@@ -97,8 +94,8 @@ pip3 install -r requirements.txt
 
 In the following, we provide instructions for running the benchmark for each engine. 
 The supported datasets are: 
-`COMMON_VOICE`, `LIBRI_SPEECH_TEST_CLEAN`, `LIBRI_SPEECH_TEST_OTHER`, `TED_LIUM`, `MLS`, `VOX_POPULI`, `FLEURS`,
-`ZEROTH_KOREAN`, `PANSORI`, `JSUT_BASIC`, `AISHELL2_IOS`, and `SPEECHIO`.
+`COMMON_VOICE`, `LIBRI_SPEECH_TEST_CLEAN`, `LIBRI_SPEECH_TEST_OTHER`, `MLS`, `VOX_POPULI`, `FLEURS`,
+`ZEROTH_KOREAN`, `AISHELL2_IOS`, and `SPEECHIO`.
 The supported languages are:
 `EN`, `FR`, `DE`, `ES`, `IT`, `PT-BR`, `PT-PT`, `KO`, `JA`, and `ZH`.
 
@@ -406,38 +403,38 @@ python3 benchmark_latency.py \
 
 ![](results/plots/WER.png)
 
-|             Engine             | LibriSpeech test-clean | LibriSpeech test-other | TED-LIUM | CommonVoice | Average |
-|:------------------------------:|:----------------------:|:----------------------:|:--------:|:-----------:|:-------:|
-|       Amazon Transcribe        |          2.3%          |          4.6%          |   4.0%   |    6.4%     |  4.3%   |
-|      Azure Speech-to-Text      |          2.9%          |          6.0%          |   4.6%   |    8.4%     |  5.5%   |
-|     Google Speech-to-Text      |          5.3%          |         10.5%          |   5.5%   |    14.3%    |  8.9%   |
-|   IBM Watson Speech-to-Text    |         10.9%          |         26.2%          |  11.7%   |    39.4%    |  22.0%  |
-|        Whisper Large V3        |          3.7%          |          5.4%          |   4.6%   |    9.0%     |  5.7%   |
-|         Whisper Medium         |          3.3%          |          6.2%          |   4.6%   |    10.2%    |  6.1%   |
-|         Whisper Small          |          3.3%          |          7.2%          |   4.8%   |    12.7%    |  7.0%   |
-|          Whisper Base          |          4.3%          |         10.4%          |   5.4%   |    17.9%    |  9.5%   |
-|          Whisper Tiny          |          5.9%          |         13.8%          |   6.6%   |    24.4%    |  12.7%  |
-|       Picovoice Leopard        |          5.1%          |         11.1%          |   6.4%   |    16.1%    |  9.7%   |
+|          Engine           | LibriSpeech test-clean | LibriSpeech test-other | CommonVoice | Average |
+|:-------------------------:|:----------------------:|:----------------------:|:-----------:|:-------:|
+|     Amazon Transcribe     |          2.3%          |          4.6%          |    6.4%     |  4.4%   |
+|   Azure Speech-to-Text    |          2.9%          |          6.0%          |    8.4%     |  5.8%   |
+|   Google Speech-to-Text   |          5.3%          |         10.5%          |    14.3%    |  10.0%  |
+| IBM Watson Speech-to-Text |         10.9%          |         26.2%          |    39.4%    |  25.5%  |
+|     Whisper Large V3      |          3.7%          |          5.4%          |    9.0%     |  6.0%   |
+|      Whisper Medium       |          3.3%          |          6.2%          |    10.2%    |  6.5%   |
+|       Whisper Small       |          3.3%          |          7.2%          |    12.7%    |  7.7%   |
+|       Whisper Base        |          4.3%          |         10.4%          |    17.9%    |  10.9%  |
+|       Whisper Tiny        |          5.9%          |         13.8%          |    24.4%    |  14.7%  |
+|     Picovoice Leopard     |          6.1%          |         13.5%          |    20.4%    |  13.3%  |
 
 
 #### Streaming Engines Word Error Rate
 
 ![](results/plots/WER_ST.png)
 
-|             Engine             | LibriSpeech test-clean | LibriSpeech test-other | TED-LIUM | CommonVoice | Average |
-|:------------------------------:|:----------------------:|:----------------------:|:--------:|:-----------:|:-------:|
-|   Amazon Transcribe Streaming  |          2.5%          |          5.1%          |   5.2%   |    8.2%     |  5.3%   |
-|  Azure Speech-to-Text Real Time|          3.4%          |          6.7%          |   4.5%   |    9.0%     |  5.9%   |
-| Google Speech-to-Text Streaming|          5.3%          |         10.6%          |   5.5%   |    14.4%    |  9.0%   |
-|   Nemotron 3.5 ASR Streaming   |          3.4%          |          7.8%          |   4.9%   |    15.0%    |  7.8%   |
-|    Whisper.cpp Streaming Tiny  |         12.7%          |         23.3%          |  16.0%   |    37.5%    |  22.4%  |
-|    Whisper.cpp Streaming Base  |         11.9%          |         19.9%          |  14.2%   |    33.2%    |  19.8%  |
-|          Vosk Small            |          9.9%          |         21.0%          |  10.7%   |    32.1%    |  18.4%  |
-|          Vosk Large            |          5.4%          |         12.7%          |   6.6%   |    21.4%    |  11.5%  |
-|        Moonshine Tiny          |         11.8%          |         28.7%          |  12.5%   |    42.4%    |  23.9%  |
-|        Moonshine Small         |          7.0%          |         15.0%          |   6.9%   |    24.8%    |  13.4%  |
-|       Moonshine Medium         |          5.9%          |         11.4%          |   6.5%   |    18.7%    |  10.6%  |
-|       Picovoice Cheetah        |          3.3%          |          7.9%          |   5.1%   |    14.4%    |  7.7%   |
+|             Engine              | LibriSpeech test-clean | LibriSpeech test-other | CommonVoice | Average |
+|:-------------------------------:|:----------------------:|:----------------------:|:-----------:|:-------:|
+|   Amazon Transcribe Streaming   |          2.5%          |          5.1%          |    8.2%     |  5.3%   |
+| Azure Speech-to-Text Real Time  |          3.4%          |          6.7%          |    9.0%     |  6.4%   |
+| Google Speech-to-Text Streaming |          5.3%          |         10.6%          |    14.4%    |  10.1%  |
+|   Nemotron 3.5 ASR Streaming    |          3.4%          |          7.8%          |    15.0%    |  8.7%   |
+|   Whisper.cpp Streaming Tiny    |         12.7%          |         23.3%          |    37.5%    |  24.5%  |
+|   Whisper.cpp Streaming Base    |         11.9%          |         19.9%          |    33.2%    |  21.7%  |
+|           Vosk Small            |          9.9%          |         21.0%          |    32.1%    |  21.0%  |
+|           Vosk Large            |          5.4%          |         12.7%          |    21.4%    |  13.2%  |
+|         Moonshine Tiny          |         11.8%          |         28.7%          |    42.4%    |  27.6%  |
+|         Moonshine Small         |          7.0%          |         15.0%          |    24.8%    |  15.6%  |
+|        Moonshine Medium         |          5.9%          |         11.4%          |    18.7%    |  12.0%  |
+|        Picovoice Cheetah        |          3.2%          |          7.7%          |    14.6%    |  8.5%   |
 
 #### Streaming Engines Punctuation Error Rate
 
@@ -446,15 +443,15 @@ python3 benchmark_latency.py \
 |             Engine              | CommonVoice | Fleurs | VoxPopuli | Average |
 |:-------------------------------:|:-----------:|:------:|:---------:|:-------:|
 |   Amazon Transcribe Streaming   |    8.1%     | 27.4%  |   23.5%   |  19.7%  |
-|  Azure Speech-to-Text Real Time |    6.2%     | 21.5%  |   28.6%   |  18.8%  |
+| Azure Speech-to-Text Real Time  |    6.2%     | 21.5%  |   28.6%   |  18.8%  |
 | Google Speech-to-Text Streaming |    20.5%    | 45.3%  |   43.0%   |  36.3%  |
-|    Nemotron 3.5 ASR Streaming   |    20.5%    | 26.7%  |   27.6%   |  24.9%  |
-|    Whisper.cpp Streaming Tiny   |    41.2%    | 57.9%  |   62.1%   |  53.7%  |
-|    Whisper.cpp Streaming Base   |    43.2%    | 56.4%  |   62.8%   |  54.1%  |
-|        Moonshine Tiny           |    21.0%    | 46.5%  |   59.1%   |  42.2%  |
-|        Moonshine Small          |    30.5%    | 45.3%  |   59.5%   |  45.1%  |
-|       Moonshine Medium          |    32.3%    | 46.1%  |   55.4%   |  44.6%  |
-|       Picovoice Cheetah         |    4.8%     | 14.8%  |   17.9%   |  12.5%  |
+|   Nemotron 3.5 ASR Streaming    |    20.5%    | 26.7%  |   27.6%   |  24.9%  |
+|   Whisper.cpp Streaming Tiny    |    41.2%    | 57.9%  |   62.1%   |  53.7%  |
+|   Whisper.cpp Streaming Base    |    43.2%    | 56.4%  |   62.8%   |  54.1%  |
+|         Moonshine Tiny          |    21.0%    | 46.5%  |   59.1%   |  42.2%  |
+|         Moonshine Small         |    30.5%    | 45.3%  |   59.5%   |  45.1%  |
+|        Moonshine Medium         |    32.3%    | 46.1%  |   55.4%   |  44.6%  |
+|        Picovoice Cheetah        |    4.5%     | 17.1%  |   18.1%   |  13.2%  |
 
 #### Core-Hour & Model Size
 
@@ -544,7 +541,7 @@ The measurement is carried out on an Ubuntu 22.04 machine with AMD CPU (`AMD Ryz
 |         Whisper Small          |    19.2%    |          13.5%            |   15.3%   |  16.0%  |
 |          Whisper Base          |    35.4%    |          24.4%            |   23.3%   |  27.7%  |
 |          Whisper Tiny          |    49.8%    |          36.2%            |   32.1%   |  39.4%  |
-|       Picovoice Leopard        |    15.9%    |          19.2%            |   17.5%   |  17.5%  |
+|       Picovoice Leopard        |    17.7%    |          17.3%            |   15.7%   |  16.9%  |
 
 #### Streaming Engines Word Error Rate
 
@@ -556,19 +553,19 @@ The measurement is carried out on an Ubuntu 22.04 machine with AMD CPU (`AMD Ryz
 |  Azure Speech-to-Text Real Time|    11.5%    |          8.9%             |   13.1%   |  11.2%  |
 | Google Speech-to-Text Streaming|    15.0%    |          14.5%            |   15.3%   |  14.9%  |
 |   Nemotron 3.5 ASR Streaming   |    11.3%    |          8.0%             |   11.4%   |  10.2%  |
-|       Picovoice Cheetah        |    10.6%    |          7.5%             |   11.1%   |  9.7%   |
+|       Picovoice Cheetah        |    10.0%    |          6.9%             |   11.1%   |  9.3%   |
 
 #### Streaming Engines Punctuation Error Rate
 
 ![](results/plots/PER_FR_ST.png)
 
-|             Engine             | CommonVoice | Fleurs | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:------:|:---------:|:-------:|
-|   Amazon Transcribe Streaming  |    8.1%     | 20.2%  |   23.7%   |  17.3%  |
-|  Azure Speech-to-Text Real Time|    7.6%     | 20.1%  |   31.2%   |  19.6%  |
-| Google Speech-to-Text Streaming|    26.5%    | 22.7%  |   28.4%   |  25.9%  |
-|   Nemotron 3.5 ASR Streaming   |    20.2%    | 30.6%  |   28.2%   |  26.3%  |
-|       Picovoice Cheetah        |    5.2%     | 17.2%  |   30.4%   |  17.6%  |
+|             Engine              | CommonVoice | Fleurs | VoxPopuli | Average |
+|:-------------------------------:|:-----------:|:------:|:---------:|:-------:|
+|   Amazon Transcribe Streaming   |    8.1%     | 20.2%  |   23.7%   |  17.3%  |
+| Azure Speech-to-Text Real Time  |    7.6%     | 20.1%  |   31.2%   |  19.6%  |
+| Google Speech-to-Text Streaming |    26.5%    | 22.7%  |   28.4%   |  25.9%  |
+|   Nemotron 3.5 ASR Streaming    |    20.2%    | 30.6%  |   28.2%   |  26.3%  |
+|        Picovoice Cheetah        |    5.1%     | 19.0%  |   34.1%   |  19.4%  |
 
 
 ### German
@@ -577,41 +574,41 @@ The measurement is carried out on an Ubuntu 22.04 machine with AMD CPU (`AMD Ryz
 
 ![](results/plots/WER_DE.png)
 
-|             Engine             | CommonVoice | Multilingual LibriSpeech  | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:-------------------------:|:---------:|:-------:|
-|       Amazon Transcribe        |    5.3%     |          2.9%             |   14.6%   |  7.6%   |
-|      Azure Speech-to-Text      |    6.9%     |          5.4%             |   13.1%   |  8.5%   |
-|     Google Speech-to-Text      |    9.2%     |          13.9%            |   17.2%   |  13.4%  |
-|         Whisper Large          |    5.3%     |          4.4%             |   12.5%   |  7.4%   |
-|         Whisper Medium         |    8.3%     |          7.6%             |   13.5%   |  9.8%   |
-|         Whisper Small          |    13.8%    |          11.2%            |   16.2%   |  13.7%  |
-|          Whisper Base          |    26.9%    |          19.8%            |   24.0%   |  23.6%  |
-|          Whisper Tiny          |    39.5%    |          28.6%            |   33.0%   |  33.7%  |
-|       Picovoice Leopard        |    8.2%     |          11.6%            |   23.6%   |  14.5%  |
+|        Engine         | CommonVoice | Multilingual LibriSpeech | VoxPopuli | Average |
+|:---------------------:|:-----------:|:------------------------:|:---------:|:-------:|
+|   Amazon Transcribe   |    5.3%     |           2.9%           |   14.6%   |  7.6%   |
+| Azure Speech-to-Text  |    6.9%     |           5.4%           |   13.1%   |  8.5%   |
+| Google Speech-to-Text |    9.2%     |          13.9%           |   17.2%   |  13.4%  |
+|     Whisper Large     |    5.3%     |           4.4%           |   12.5%   |  7.4%   |
+|    Whisper Medium     |    8.3%     |           7.6%           |   13.5%   |  9.8%   |
+|     Whisper Small     |    13.8%    |          11.2%           |   16.2%   |  13.7%  |
+|     Whisper Base      |    26.9%    |          19.8%           |   24.0%   |  23.6%  |
+|     Whisper Tiny      |    39.5%    |          28.6%           |   33.0%   |  33.7%  |
+|   Picovoice Leopard   |    11.0%    |          12.7%           |   18.3%   |  14.0%  |
 
 #### Streaming Engines Word Error Rate
 
 ![](results/plots/WER_DE_ST.png)
 
-|             Engine             | CommonVoice | Multilingual LibriSpeech  | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:-------------------------:|:---------:|:-------:|
-|   Amazon Transcribe Streaming  |    6.1%     |          6.5%             |   11.6%   |  8.1%   |
-|  Azure Speech-to-Text Real Time|    6.4%     |          5.1%             |   13.4%   |  8.3%   |
-| Google Speech-to-Text Streaming|    9.4%     |          14.0%            |   17.5%   |  13.6%  |
-|   Nemotron 3.5 ASR Streaming   |    10.2%    |          9.0%             |   14.3%   |  11.2%  |
-|       Picovoice Cheetah        |    7.3%     |          7.6%             |   13.3%   |  9.4%   |
+|             Engine              | CommonVoice | Multilingual LibriSpeech | VoxPopuli | Average |
+|:-------------------------------:|:-----------:|:------------------------:|:---------:|:-------:|
+|   Amazon Transcribe Streaming   |    6.1%     |           6.5%           |   11.6%   |  8.1%   |
+| Azure Speech-to-Text Real Time  |    6.4%     |           5.1%           |   13.4%   |  8.3%   |
+| Google Speech-to-Text Streaming |    9.4%     |          14.0%           |   17.5%   |  13.6%  |
+|   Nemotron 3.5 ASR Streaming    |    10.2%    |           9.0%           |   14.3%   |  11.2%  |
+|        Picovoice Cheetah        |    7.5%     |           9.0%           |   13.9%   |  10.1%  |
 
 #### Streaming Engines Punctuation Error Rate
 
 ![](results/plots/PER_DE_ST.png)
 
-|             Engine             | CommonVoice | Fleurs | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:------:|:---------:|:-------:|
-|   Amazon Transcribe Streaming  |    3.6%     | 23.4%  |   20.1%   |  15.7%  |
-|  Azure Speech-to-Text Real Time|    5.7%     | 29.3%  |   28.6%   |  21.2%  |
-| Google Speech-to-Text Streaming|    16.4%    | 27.5%  |   28.5%   |  24.1%  |
-|   Nemotron 3.5 ASR Streaming   |    17.2%    | 26.1%  |   31.0%   |  24.8%  |
-|       Picovoice Cheetah        |    2.1%     | 24.9%  |   25.1%   |  17.4%  |
+|             Engine              | CommonVoice | Fleurs | VoxPopuli | Average |
+|:-------------------------------:|:-----------:|:------:|:---------:|:-------:|
+|   Amazon Transcribe Streaming   |    3.6%     | 23.4%  |   20.1%   |  15.7%  |
+| Azure Speech-to-Text Real Time  |    5.7%     | 29.3%  |   28.6%   |  21.2%  |
+| Google Speech-to-Text Streaming |    16.4%    | 27.5%  |   28.5%   |  24.1%  |
+|   Nemotron 3.5 ASR Streaming    |    17.2%    | 26.1%  |   31.0%   |  24.8%  |
+|        Picovoice Cheetah        |    2.2%     | 92.0%  |   25.4%   |  39.9%  |
 
 ### Italian
 
@@ -619,41 +616,41 @@ The measurement is carried out on an Ubuntu 22.04 machine with AMD CPU (`AMD Ryz
 
 ![](results/plots/WER_IT.png)
 
-|             Engine             | CommonVoice | Multilingual LibriSpeech  | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:-------------------------:|:---------:|:-------:|
-|       Amazon Transcribe        |    4.1%     |          9.1%             |   16.1%   |  9.8%   |
-|      Azure Speech-to-Text      |    5.8%     |          14.0%            |   17.8%   |  12.5%  |
-|     Google Speech-to-Text      |    5.5%     |          19.6%            |   18.7%   |  14.6%  |
-|         Whisper Large          |    4.9%     |          8.8%             |   21.8%   |  11.8%  |
-|         Whisper Medium         |    8.7%     |          14.9%            |   19.3%   |  14.3%  |
-|         Whisper Small          |    15.4%    |          20.6%            |   22.7%   |  19.6%  |
-|          Whisper Base          |    32.3%    |          31.6%            |   31.6%   |  31.8%  |
-|          Whisper Tiny          |    48.1%    |          43.3%            |   43.5%   |  45.0%  |
-|       Picovoice Leopard        |    13.0%    |          27.7%            |   22.2%   |  21.0%  |
+|        Engine         | CommonVoice | Multilingual LibriSpeech | VoxPopuli | Average |
+|:---------------------:|:-----------:|:------------------------:|:---------:|:-------:|
+|   Amazon Transcribe   |    4.1%     |           9.1%           |   16.1%   |  9.8%   |
+| Azure Speech-to-Text  |    5.8%     |          14.0%           |   17.8%   |  12.5%  |
+| Google Speech-to-Text |    5.5%     |          19.6%           |   18.7%   |  14.6%  |
+|     Whisper Large     |    4.9%     |           8.8%           |   21.8%   |  11.8%  |
+|    Whisper Medium     |    8.7%     |          14.9%           |   19.3%   |  14.3%  |
+|     Whisper Small     |    15.4%    |          20.6%           |   22.7%   |  19.6%  |
+|     Whisper Base      |    32.3%    |          31.6%           |   31.6%   |  31.8%  |
+|     Whisper Tiny      |    48.1%    |          43.3%           |   43.5%   |  45.0%  |
+|   Picovoice Leopard   |    11.7%    |          25.7%           |   21.7%   |  19.7%  |
 
 #### Streaming Engines Word Error Rate
 
 ![](results/plots/WER_IT_ST.png)
 
-|             Engine             | CommonVoice | Multilingual LibriSpeech  | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:-------------------------:|:---------:|:-------:|
-|   Amazon Transcribe Streaming  |    4.9%     |          10.8%            |   20.7%   |  12.1%  |
-|  Azure Speech-to-Text Real Time|    5.9%     |          14.2%            |   19.4%   |  13.2%  |
-| Google Speech-to-Text Streaming|    5.7%     |          20.1%            |   18.8%   |  14.9%  |
-|   Nemotron 3.5 ASR Streaming   |    8.4%     |          18.5%            |   23.5%   |  16.8%  |
-|       Picovoice Cheetah        |    7.7%     |          13.2%            |   17.7%   |  12.9%  |
+|             Engine              | CommonVoice | Multilingual LibriSpeech | VoxPopuli | Average |
+|:-------------------------------:|:-----------:|:------------------------:|:---------:|:-------:|
+|   Amazon Transcribe Streaming   |    4.9%     |          10.8%           |   20.7%   |  12.1%  |
+| Azure Speech-to-Text Real Time  |    5.9%     |          14.2%           |   19.4%   |  13.2%  |
+| Google Speech-to-Text Streaming |    5.7%     |          20.1%           |   18.8%   |  14.9%  |
+|   Nemotron 3.5 ASR Streaming    |    8.4%     |          18.5%           |   23.5%   |  16.8%  |
+|        Picovoice Cheetah        |    7.5%     |          12.7%           |   17.7%   |  12.6%  |
 
 #### Streaming Engines Punctuation Error Rate
 
 ![](results/plots/PER_IT_ST.png)
 
-|             Engine             | CommonVoice | Fleurs | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:------:|:---------:|:-------:|
-|   Amazon Transcribe Streaming  |    4.2%     | 27.7%  |   34.7%   |  22.2%  |
-|  Azure Speech-to-Text Real Time|    6.1%     | 28.6%  |   41.6%   |  25.4%  |
-| Google Speech-to-Text Streaming|    27.3%    | 23.3%  |   45.0%   |  31.9%  |
-|   Nemotron 3.5 ASR Streaming   |    23.9%    | 23.2%  |   42.3%   |  29.8%  |
-|       Picovoice Cheetah        |    2.6%     | 25.0%  |   47.4%   |  25.0%  |
+|             Engine              | CommonVoice | Fleurs | VoxPopuli | Average |
+|:-------------------------------:|:-----------:|:------:|:---------:|:-------:|
+|   Amazon Transcribe Streaming   |    4.2%     | 27.7%  |   34.7%   |  22.2%  |
+| Azure Speech-to-Text Real Time  |    6.1%     | 28.6%  |   41.6%   |  25.4%  |
+| Google Speech-to-Text Streaming |    27.3%    | 23.3%  |   45.0%   |  31.9%  |
+|   Nemotron 3.5 ASR Streaming    |    23.9%    | 23.2%  |   42.3%   |  29.8%  |
+|        Picovoice Cheetah        |    2.9%     | 23.6%  |   47.0%   |  24.5%  |
 
 ### Spanish
 
@@ -661,41 +658,41 @@ The measurement is carried out on an Ubuntu 22.04 machine with AMD CPU (`AMD Ryz
 
 ![](results/plots/WER_ES.png)
 
-|             Engine             | CommonVoice | Multilingual LibriSpeech  | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:-------------------------:|:---------:|:-------:|
-|       Amazon Transcribe        |    3.9%     |          3.3%             |   8.7%    |  5.3%   |
-|      Azure Speech-to-Text      |    6.3%     |          5.8%             |   9.4%    |  7.2%   |
-|     Google Speech-to-Text      |    6.6%     |          9.2%             |   11.6%   |  9.1%   |
-|         Whisper Large          |    4.0%     |          2.9%             |   9.7%    |  5.5%   |
-|         Whisper Medium         |    6.2%     |          4.8%             |   9.7%    |  6.9%   |
-|         Whisper Small          |    9.8%     |          7.7%             |   11.4%   |  9.6%   |
-|          Whisper Base          |    20.2%    |          13.0%            |   15.3%   |  16.2%  |
-|          Whisper Tiny          |    33.3%    |          20.6%            |   22.7%   |  25.5%  |
-|       Picovoice Leopard        |    7.6%     |          14.9%            |   14.1%   |  12.2%  |
+|        Engine         | CommonVoice | Multilingual LibriSpeech | VoxPopuli | Average |
+|:---------------------:|:-----------:|:------------------------:|:---------:|:-------:|
+|   Amazon Transcribe   |    3.9%     |           3.3%           |   8.7%    |  5.3%   |
+| Azure Speech-to-Text  |    6.3%     |           5.8%           |   9.4%    |  7.2%   |
+| Google Speech-to-Text |    6.6%     |           9.2%           |   11.6%   |  9.1%   |
+|     Whisper Large     |    4.0%     |           2.9%           |   9.7%    |  5.5%   |
+|    Whisper Medium     |    6.2%     |           4.8%           |   9.7%    |  6.9%   |
+|     Whisper Small     |    9.8%     |           7.7%           |   11.4%   |  9.6%   |
+|     Whisper Base      |    20.2%    |          13.0%           |   15.3%   |  16.2%  |
+|     Whisper Tiny      |    33.3%    |          20.6%           |   22.7%   |  25.5%  |
+|   Picovoice Leopard   |    9.9%     |          12.3%           |   12.1%   |  11.4%  |
 
 #### Streaming Engines Word Error Rate
 
 ![](results/plots/WER_ES_ST.png)
 
-|             Engine             | CommonVoice | Multilingual LibriSpeech  | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:-------------------------:|:---------:|:-------:|
-|   Amazon Transcribe Streaming  |    5.2%     |          4.8%             |   8.7%    |  6.2%   |
-|  Azure Speech-to-Text Real Time|    6.4%     |          6.1%             |   9.4%    |  7.3%   |
-| Google Speech-to-Text Streaming|    6.6%     |          9.2%             |   11.6%   |  9.1%   |
-|   Nemotron 3.5 ASR Streaming   |    7.2%     |          5.4%             |   8.5%    |  7.0%   |
-|       Picovoice Cheetah        |    7.5%     |          5.5%             |   9.8%    |  7.6%   |
+|             Engine              | CommonVoice | Multilingual LibriSpeech | VoxPopuli | Average |
+|:-------------------------------:|:-----------:|:------------------------:|:---------:|:-------:|
+|   Amazon Transcribe Streaming   |    5.2%     |           4.8%           |   8.7%    |  6.2%   |
+| Azure Speech-to-Text Real Time  |    6.4%     |           6.1%           |   9.4%    |  7.3%   |
+| Google Speech-to-Text Streaming |    6.6%     |           9.2%           |   11.6%   |  9.1%   |
+|   Nemotron 3.5 ASR Streaming    |    7.2%     |           5.4%           |   8.5%    |  7.0%   |
+|        Picovoice Cheetah        |    6.5%     |           5.0%           |   10.0%   |  7.2%   |
 
 #### Streaming Engines Punctuation Error Rate
 
 ![](results/plots/PER_ES_ST.png)
 
-|             Engine             | CommonVoice | Fleurs | VoxPopuli | Average |
-|:------------------------------:|:-----------:|:------:|:---------:|:-------:|
-|   Amazon Transcribe Streaming  |    6.3%     | 18.7%  |   25.0%   |  16.7%  |
-|  Azure Speech-to-Text Real Time|    4.4%     | 18.6%  |   27.3%   |  16.8%  |
-| Google Speech-to-Text Streaming|    58.7%    | 45.0%  |   41.9%   |  48.5%  |
-|   Nemotron 3.5 ASR Streaming   |    19.2%    | 20.0%  |   32.0%   |  23.7%  |
-|       Picovoice Cheetah        |    3.1%     | 18.5%  |   35.5%   |  19.0%  |
+|             Engine              | CommonVoice | Fleurs | VoxPopuli | Average |
+|:-------------------------------:|:-----------:|:------:|:---------:|:-------:|
+|   Amazon Transcribe Streaming   |    6.3%     | 18.7%  |   25.0%   |  16.7%  |
+| Azure Speech-to-Text Real Time  |    4.4%     | 18.6%  |   27.3%   |  16.8%  |
+| Google Speech-to-Text Streaming |    58.7%    | 45.0%  |   41.9%   |  48.5%  |
+|   Nemotron 3.5 ASR Streaming    |    19.2%    | 20.0%  |   32.0%   |  23.7%  |
+|        Picovoice Cheetah        |    3.1%     | 15.7%  |   33.5%   |  17.4%  |
 
 ### Portuguese
 
@@ -705,29 +702,29 @@ For Amazon Transcribe, Azure Speech-to-Text, and Google Speech-to-Text, we repor
 
 ![](results/plots/WER_PT.png)
 
-|             Engine             | CommonVoice | Multilingual LibriSpeech  | Average |
-|:------------------------------:|:-----------:|:-------------------------:|:-------:|
-|       Amazon Transcribe        |    5.4%     |          7.8%             |  6.6%   |
-|      Azure Speech-to-Text      |    7.4%     |          9.0%             |  8.2%   |
-|     Google Speech-to-Text      |    8.8%     |          14.2%            |  11.5%  |
-|         Whisper Large          |    5.9%     |          5.4%             |  5.7%   |
-|         Whisper Medium         |    9.6%     |          8.1%             |  8.9%   |
-|         Whisper Small          |    15.6%    |          13.0%            |  14.3%  |
-|          Whisper Base          |    31.2%    |          22.7%            |  27.0%  |
-|          Whisper Tiny          |    47.7%    |          34.6%            |  41.2%  |
-|       Picovoice Leopard        |    17.1%    |          20.0%            |  18.6%  |
+|        Engine         | CommonVoice | Multilingual LibriSpeech | Average |
+|:---------------------:|:-----------:|:------------------------:|:-------:|
+|   Amazon Transcribe   |    5.4%     |           7.8%           |  6.6%   |
+| Azure Speech-to-Text  |    7.4%     |           9.0%           |  8.2%   |
+| Google Speech-to-Text |    8.8%     |          14.2%           |  11.5%  |
+|     Whisper Large     |    5.9%     |           5.4%           |  5.7%   |
+|    Whisper Medium     |    9.6%     |           8.1%           |  8.9%   |
+|     Whisper Small     |    15.6%    |          13.0%           |  14.3%  |
+|     Whisper Base      |    31.2%    |          22.7%           |  27.0%  |
+|     Whisper Tiny      |    47.7%    |          34.6%           |  41.2%  |
+|   Picovoice Leopard   |    14.3%    |          19.6%           |  17.0%  |
 
 #### Streaming Engines Word Error Rate
 
 ![](results/plots/WER_PT_ST.png)
 
-|             Engine             | CommonVoice | Multilingual LibriSpeech  | Average |
-|:------------------------------:|:-----------:|:-------------------------:|:-------:|
-|   Amazon Transcribe Streaming  |    6.2%     |          9.4%             |  7.8%   |
-|  Azure Speech-to-Text Real Time|    7.5%     |          8.7%             |  8.1%   |
-| Google Speech-to-Text Streaming|    9.0%     |          14.0%            |  11.5%  |
-|   Nemotron 3.5 ASR Streaming   |    10.2%    |          8.3%             |  9.3%   |
-|       Picovoice Cheetah        |    8.1%     |          10.3%            |  9.2%   |
+|             Engine              | CommonVoice | Multilingual LibriSpeech | Average |
+|:-------------------------------:|:-----------:|:------------------------:|:-------:|
+|   Amazon Transcribe Streaming   |    6.2%     |           9.4%           |  7.8%   |
+| Azure Speech-to-Text Real Time  |    7.5%     |           8.7%           |  8.1%   |
+| Google Speech-to-Text Streaming |    9.0%     |          14.0%           |  11.5%  |
+|   Nemotron 3.5 ASR Streaming    |    10.2%    |           8.3%           |  9.3%   |
+|        Picovoice Cheetah        |    8.1%     |          10.0%           |  9.1%   |
 
 #### Streaming Engines Punctuation Error Rate
 
@@ -739,7 +736,7 @@ For Amazon Transcribe, Azure Speech-to-Text, and Google Speech-to-Text, we repor
 |  Azure Speech-to-Text Real Time|    13.6%    | 28.2%  |  20.9%  |
 | Google Speech-to-Text Streaming|    30.9%    | 31.7%  |  31.3%  |
 |   Nemotron 3.5 ASR Streaming   |    38.8%    | 39.2%  |  39.0%  |
-|       Picovoice Cheetah        |    7.7%     | 24.4%  |  16.1%  |
+|       Picovoice Cheetah        |    8.1%     | 24.0%  |  16.1%  |
 
 ### Korean
 
@@ -747,13 +744,13 @@ For Amazon Transcribe, Azure Speech-to-Text, and Google Speech-to-Text, we repor
 
 ![](results/plots/CER_KO_ST.png)
 
-|             Engine             | CommonVoice | Zeroth Korean | Pansori | Average |
-|:------------------------------:|:-----------:|:-------------:|:-------:|:-------:|
-|   Amazon Transcribe Streaming  |    14.8%    |     13.3%     |  12.1%  |  13.4%  |
-|  Azure Speech-to-Text Real Time|    8.1%     |     8.6%      |  5.1%   |  7.3%   |
-| Google Speech-to-Text Streaming|    32.0%    |     33.7%     |  13.5%  |  26.4%  |
-|          Vosk Small            |    39.0%    |     12.7%     |  40.7%  |  30.8%  |
-|       Picovoice Cheetah        |    7.0%     |     3.7%      |  6.5%   |  5.7%   |
+|             Engine              | CommonVoice | Zeroth Korean | Average |
+|:-------------------------------:|:-----------:|:-------------:|:-------:|
+|   Amazon Transcribe Streaming   |    14.8%    |     13.3%     |  14.1%  |
+| Azure Speech-to-Text Real Time  |    8.1%     |     8.6%      |  8.4%   |
+| Google Speech-to-Text Streaming |    32.0%    |     33.7%     |  32.9%  |
+|           Vosk Small            |    39.0%    |     12.7%     |  25.9%  |
+|        Picovoice Cheetah        |    6.5%     |     3.6%      |  5.1%   |
 
 #### Streaming Engines Punctuation Error Rate
 
@@ -764,7 +761,7 @@ For Amazon Transcribe, Azure Speech-to-Text, and Google Speech-to-Text, we repor
 |   Amazon Transcribe Streaming  |    6.5%     | 9.4%   |  8.0%   |
 |  Azure Speech-to-Text Real Time|    11.7%    | 11.6%  |  11.7%  |
 | Google Speech-to-Text Streaming|    12.1%    | 9.3%   |  10.7%  |
-|       Picovoice Cheetah        |    12.5%    | 2.9%   |  7.7%   |
+|       Picovoice Cheetah        |    15.3%    | 2.9%   |  9.1%   |
 
 ### Japanese
 
@@ -772,14 +769,14 @@ For Amazon Transcribe, Azure Speech-to-Text, and Google Speech-to-Text, we repor
 
 ![](results/plots/CER_JA_ST.png)
 
-|             Engine              | CommonVoice |   JSUT Basic   | Fleurs | Average |
-|:-------------------------------:|:-----------:|:--------------:|:------:|:-------:|
-|   Amazon Transcribe Streaming   |    23.2%    |     10.0%      | 10.7%  |  14.6%  |
-| Azure Speech-to-Text Real-time  |    16.6%    |      7.6%      |  6.2%  |  10.1%  |
-| Google Speech-to-Text Streaming |    20.1%    |      9.3%      |  8.6%  |  12.7%  |
-|      Vosk Streaming Large       |    23.6%    |      7.1%      | 17.5%  |  16.1%  |
-|      Vosk Streaming Small       |    31.1%    |     11.0%      | 21.4%  |  21.2%  |
-|        Picovoice Cheetah        |    14.1%    |      8.6%      |  7.8%  |  10.2%  |
+|             Engine              | CommonVoice | Fleurs | Average |
+|:-------------------------------:|:-----------:|:------:|:-------:|
+|   Amazon Transcribe Streaming   |    23.2%    | 10.7%  |  17.0%  |
+| Azure Speech-to-Text Real-time  |    16.6%    |  6.2%  |  11.4%  |
+| Google Speech-to-Text Streaming |    20.1%    |  8.6%  |  14.4%  |
+|      Vosk Streaming Large       |    23.6%    | 17.5%  |  20.6%  |
+|      Vosk Streaming Small       |    31.1%    | 21.4%  |  26.3%  |
+|        Picovoice Cheetah        |    14.0%    |  7.8%  |  10.9%  |
 
 #### Streaming Engines Punctuation Error Rate
 
@@ -790,7 +787,7 @@ For Amazon Transcribe, Azure Speech-to-Text, and Google Speech-to-Text, we repor
 |   Amazon Transcribe Streaming   |    20.7%    |  5.5%  |  13.1%  |
 | Azure Speech-to-Text Real-time  |    23.7%    | 20.0%  |  21.9%  |
 | Google Speech-to-Text Streaming |    28.6%    | 22.3%  |  25.5%  |
-|        Picovoice Cheetah        |    26.3%    |  2.6%  |  14.5%  |
+|        Picovoice Cheetah        |    25.0%    |  2.6%  |  13.8%  |
 
 ### Mandarin
 
@@ -806,7 +803,7 @@ For Amazon Transcribe, Azure Speech-to-Text, and Google Speech-to-Text, we repor
 |      Vosk Streaming Large       |    16.3%    |     5.4%      |  5.6%  |  15.0%   |  10.6%  |
 |      Vosk Streaming Small       |    29.5%    |     10.4%     | 13.4%  |  25.2%   |  19.6%  |
 |      Paraformer Streaming       |    16.4%    |     6.2%      |  6.7%  |   5.3%   |  8.7%   |
-|        Picovoice Cheetah        |    10.1%    |     5.5%      |  6.0%  |   7.0%   |  7.2%   |
+|        Picovoice Cheetah        |    17.5%    |     15.6%     |  16.3% |   20.6%  |  17.5%   |
 
 #### Streaming Engines Punctuation Error Rate
 
@@ -817,4 +814,4 @@ For Amazon Transcribe, Azure Speech-to-Text, and Google Speech-to-Text, we repor
 |   Amazon Transcribe Streaming   |    5.1%     | 23.9%  |  14.5%  |
 | Azure Speech-to-Text Real-time  |    3.1%     | 22.2%  |  12.7%  |
 | Google Speech-to-Text Streaming |    1.7%     | 17.2%  |  9.5%   |
-|        Picovoice Cheetah        |    5.2%     | 30.3%  |  17.8%  |
+|        Picovoice Cheetah        |    5.4%     | 24.8%  |  15.1%  |

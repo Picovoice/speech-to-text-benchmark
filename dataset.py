@@ -17,13 +17,10 @@ from normalizer import Normalizer
 class Datasets(Enum):
     COMMON_VOICE = "COMMON_VOICE"
     FLEURS = "FLEURS"
-    JSUT_BASIC = "JSUT_BASIC"
     LIBRI_SPEECH_TEST_CLEAN = "LIBRI_SPEECH_TEST_CLEAN"
     LIBRI_SPEECH_TEST_OTHER = "LIBRI_SPEECH_TEST_OTHER"
     MLS = "MLS"
-    TED_LIUM = "TED_LIUM"
     VOX_POPULI = "VOX_POPULI"
-    PANSORI = "PANSORI"
     ZEROTH_KOREAN = "ZEROTH_KOREAN"
     AISHELL2_IOS = "AISHELL2_IOS"
     SPEECHIO = "SPEECHIO"
@@ -63,14 +60,10 @@ class Dataset(object):
 
         if x is Datasets.COMMON_VOICE:
             return CommonVoiceDataset(folder, language, punctuation, normalizer)
-        elif x is Datasets.JSUT_BASIC:
-            return JsutBasicDataset(folder, language, punctuation, normalizer)
         elif x is Datasets.LIBRI_SPEECH_TEST_CLEAN:
             return LibriSpeechTestCleanDataset(folder, language, punctuation, normalizer)
         elif x is Datasets.LIBRI_SPEECH_TEST_OTHER:
             return LibriSpeechTestOtherDataset(folder, language, punctuation, normalizer)
-        elif x is Datasets.TED_LIUM:
-            return TEDLIUMDataset(folder, language, punctuation, normalizer)
         elif x is Datasets.MLS:
             return MLSDataset(folder, language, punctuation, normalizer)
         elif x is Datasets.VOX_POPULI:
@@ -79,8 +72,6 @@ class Dataset(object):
             return FleursDataset(folder, language, punctuation, normalizer)
         elif x is Datasets.ZEROTH_KOREAN:
             return ZerothKoreanDataset(folder, language, punctuation, normalizer)
-        elif x is Datasets.PANSORI:
-            return PansoriDataset(folder, language, punctuation, normalizer)
         elif x is Datasets.AISHELL2_IOS:
             return AiShell2iOSDataset(folder, language, punctuation, normalizer)
         elif x is Datasets.SPEECHIO:
@@ -205,114 +196,6 @@ class LibriSpeechTestOtherDataset(LibriSpeechTestCleanDataset):
 
     def __str__(self) -> str:
         return "LibriSpeech `test-other`"
-
-
-class TEDLIUMDataset(Dataset):
-    SUPPORTED_LANGUAGES = [Languages.EN]
-    SUPPORTS_PUNCTUATION = False
-
-    def __init__(
-        self, folder: str, language: Languages, punctuation: bool, normalizer: Normalizer, split_audio: bool = False
-    ):
-        super().__init__(language, punctuation, Datasets.TED_LIUM.value)
-
-        self._data = list()
-        test_folder = os.path.join(folder, "test")
-        audio_folder = os.path.join(test_folder, "sph")
-        caption_folder = os.path.join(test_folder, "stm")
-        for x in os.listdir(caption_folder):
-            sph_path = os.path.join(audio_folder, x.replace(".stm", ".sph"))
-            full_transcript = ""
-            last_row = None
-
-            with open(os.path.join(caption_folder, x)) as f:
-                for row in csv.reader(f, delimiter=" "):
-                    last_row = row
-
-                    if row[2] == "inter_segment_gap":
-                        continue
-
-                    try:
-                        transcript = normalizer.normalize(" ".join(row[6:]).replace(" '", "'"))
-                        full_transcript = f"{full_transcript} {transcript.strip()}".strip()
-                    except RuntimeError:
-                        continue
-
-                    if split_audio:
-                        start_sec = float(row[3])
-                        end_sec = float(row[4])
-
-                        flac_path = sph_path.replace(".sph", f"_{start_sec:.3f}_{end_sec:.3f}.flac")
-
-                        if not os.path.exists(flac_path):
-                            args = [
-                                "ffmpeg",
-                                "-i",
-                                sph_path,
-                                "-ac",
-                                "1",
-                                "-ar",
-                                "16000",
-                                "-loglevel",
-                                "error",
-                                "-ss",
-                                f"{start_sec:.3f}",
-                                "-to",
-                                f"{end_sec:.3f}",
-                                flac_path,
-                            ]
-                            subprocess.check_output(args)
-
-                        self._data.append((flac_path, transcript))
-
-            if not split_audio:
-                flac_path = sph_path.replace(".sph", ".flac")
-
-                if not os.path.exists(flac_path):
-                    if last_row is not None and last_row[2] == "inter_segment_gap":
-                        end_sec = float(last_row[3])
-
-                        args = [
-                            "ffmpeg",
-                            "-i",
-                            sph_path,
-                            "-ac",
-                            "1",
-                            "-ar",
-                            "16000",
-                            "-loglevel",
-                            "error",
-                            "-ss",
-                            "0",
-                            "-to",
-                            f"{end_sec:.3f}",
-                            flac_path,
-                        ]
-                    else:
-                        args = [
-                            "ffmpeg",
-                            "-i",
-                            sph_path,
-                            "-ac",
-                            "1",
-                            "-ar",
-                            "16000",
-                            "-loglevel",
-                            "error",
-                            flac_path,
-                        ]
-                    subprocess.check_output(args)
-
-                self._data.append((flac_path, full_transcript))
-
-    def size(self) -> int:
-        return len(self._data)
-
-    def get(self, index: int) -> Tuple[str, str]:
-        return self._data[index]
-
-    def __str__(self) -> str:
-        return "TED-LIUM"
 
 
 class MLSDataset(Dataset):
@@ -486,58 +369,6 @@ class VoxPopuliDataset(Dataset):
         return f"Vox Populi {self._language.value}"
 
 
-class JsutBasicDataset(Dataset):
-    SUPPORTED_LANGUAGES = [Languages.JA]
-
-    def __init__(self, folder: str, language: Languages, punctuation: bool, normalizer: Normalizer):
-        super().__init__(language, punctuation, Datasets.JSUT_BASIC.value)
-
-        self._language = language
-        self._data = list()
-        with open(os.path.join(folder, "transcript_utf8.txt")) as f:
-            lines = f.readlines()
-            lines = [line.strip().split(':') for line in lines]
-            for line in lines:
-                filename = line[0]
-                transcript = line[1]
-                wav_path = os.path.join(folder, "wav", filename) + '.wav'
-
-                assert os.path.exists(wav_path)
-
-                flac_path = wav_path.replace('.wav', '.flac')
-                if not os.path.exists(flac_path):
-                    args = [
-                        "ffmpeg",
-                        "-i",
-                        wav_path,
-                        "-ac",
-                        "1",
-                        "-ar",
-                        "16000",
-                        flac_path,
-                    ]
-                    subprocess.check_output(args)
-
-                try:
-                    self._data.append(
-                        (
-                            flac_path,
-                            normalizer.normalize(transcript, raise_error_on_invalid_sentence=True),
-                        )
-                    )
-                except RuntimeError:
-                    continue
-
-    def size(self) -> int:
-        return len(self._data)
-
-    def get(self, index: int) -> Tuple[str, str]:
-        return self._data[index]
-
-    def __str__(self) -> str:
-        return f"JSUT BASIC {self._language.value}"
-
-
 class FleursDataset(Dataset):
     SUPPORTED_LANGUAGES = [
         Languages.DE,
@@ -601,43 +432,6 @@ class FleursDataset(Dataset):
 
     def __str__(self) -> str:
         return f"Fleurs {self._language.value}"
-
-
-class PansoriDataset(Dataset):
-    SUPPORTED_LANGUAGES = [Languages.KO]
-
-    def __init__(self, folder: str, language: Languages, punctuation: bool, normalizer: Normalizer):
-        super().__init__(language, punctuation, Datasets.PANSORI.value)
-
-        self._language = language
-
-        self._data = list()
-        subfolders = [sub for sub in os.listdir(folder) if os.path.isdir(os.path.join(folder, sub))]
-        for subfolder in subfolders:
-            subfolder_path = os.path.join(folder, subfolder)
-            audio_folder = os.listdir(subfolder_path)[0]
-            audio_folder_path = os.path.join(subfolder_path, audio_folder)
-            transcripts_file_path = os.path.join(subfolder_path, audio_folder, f"{subfolder}-{audio_folder}.trans.txt")
-            with open(transcripts_file_path) as f:
-                lines = [line.strip().split(" ", 1) for line in f.readlines()]
-                for line in lines:
-                    try:
-                        transcript = normalizer.normalize(line[1], raise_error_on_invalid_sentence=True)
-                    except RuntimeError:
-                        continue
-                    flac_filename = line[0] + '.flac'
-                    flac_path = os.path.join(audio_folder_path, flac_filename)
-
-                    self._data.append((flac_path, transcript))
-
-    def size(self) -> int:
-        return len(self._data)
-
-    def get(self, index: int) -> Tuple[str, str]:
-        return self._data[index]
-
-    def __str__(self) -> str:
-        return "Pansori"
 
 
 class ZerothKoreanDataset(Dataset):

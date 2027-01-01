@@ -332,7 +332,7 @@ def _plot_memory_usage_error_rate_grid(
     plt.close()
 
 
-def _plot_cpu(save_folder: str, show: bool, dataset: Datasets = Datasets.TED_LIUM) -> None:
+def _plot_cpu(save_folder: str, show: bool, dataset: Datasets = Datasets.LIBRI_SPEECH_TEST_CLEAN) -> None:
     num_engines = len(RTF)
     fig_height = max(6, num_engines * 0.6 + 1)
     fig, ax = plt.subplots(figsize=(10, fig_height))
